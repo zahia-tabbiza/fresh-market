@@ -1,0 +1,22 @@
+@import 'bootstrap/scss/functions';
+
+$primary: #6c9991;
+$warning: #324730;
+.btn-warning {
+  color: #effdf0 !important;
+  font-weight: 600 !important;
+}
+.btn-primary {
+  color: #effdf0 !important;
+  font-weight: 600 !important;
+  box-shadow:
+    rgba(125, 125, 216, 0.25) 0px 13px 27px -5px,
+    rgba(225, 153, 153, 0.3) 0px 8px 16px -8px;
+}
+
+.card {
+  box-shadow:
+    rgba(50, 50, 93, 0.25) 0px 2px 5px -1px,
+    rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+}
+@import 'bootstrap/scss/bootstrap';

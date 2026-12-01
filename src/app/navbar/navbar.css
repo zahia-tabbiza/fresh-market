@@ -1,0 +1,8 @@
+.bg-gradient {
+  background: #779799 !important;
+  background: linear-gradient(
+    90deg,
+    rgba(119, 151, 153, 1) 0%,
+    rgba(79, 118, 120, 1) 100%
+  ) !important;
+}

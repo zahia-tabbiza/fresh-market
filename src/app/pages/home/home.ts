@@ -2,10 +2,11 @@ import { Component, inject, signal } from '@angular/core';
 import { ProductService } from '../../services/products';
 import { Product } from '../../models/product';
 import { Category } from '../../models/category';
+import { ProductCard } from '../../components/product-card/product-card';
 
 @Component({
   selector: 'app-home',
-  imports: [],
+  imports: [ProductCard],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
