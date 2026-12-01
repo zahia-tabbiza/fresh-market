@@ -1,1 +1,12 @@
-<p>home works!</p>
+<div class="container mt-5">
+  <h2 class="mb-4">Liste des produits</h2>
+  <div class="row d-flex">
+    @for (product of products(); track product.id) {
+      <div class="col-md-3 m-1">
+        <app-product-card [product]="product"></app-product-card>
+      </div>
+    } @empty {
+      <p>Aucun produit disponible.</p>
+    }
+  </div>
+</div>

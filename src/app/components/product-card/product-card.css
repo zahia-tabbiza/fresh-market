@@ -1,0 +1,11 @@
+.card {
+  transition: transform 0.1s ease-out;
+  border-radius: 0px 0px 40px 0px !important;
+}
+
+.card-footer {
+  border-radius: 0px 0px 40px 0px !important;
+}
+.card:hover {
+  transform: translate(0, -5px);
+}

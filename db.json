@@ -1,8 +1,8 @@
 {
   "categories": [
-    { "id": 1, "name": "Fruits", "description": "Fruits frais de saison" },
-    { "id": 2, "name": "Légumes", "description": "Légumes frais et locaux" },
-    { "id": 3, "name": "Épices", "description": "Épices et aromates du monde" }
+    { "id": "Fruits", "description": "Fruits frais de saison" },
+    { "id": "Légumes", "description": "Légumes frais et locaux" },
+    { "id": "Épices", "description": "Épices et aromates du monde" }
   ],
   "products": [
     {
@@ -10,9 +10,9 @@
       "name": "Pommes Gala",
       "description": "Pommes croquantes et sucrées, cultivées en France. Vendues au kilo.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pommes_Gala.JPG?width=600",
-      "price": 2.9,
+      "price": 2.94,
       "unit": "kg",
-      "categoryId": 1,
+      "category": "Fruits",
       "stock": 120
     },
     {
@@ -20,9 +20,9 @@
       "name": "Bananes bio",
       "description": "Bananes biologiques issues du commerce équitable.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Banana-Single.jpg?width=600",
-      "price": 2.4,
+      "price": 2.46,
       "unit": "kg",
-      "categoryId": 1,
+      "category": "Fruits",
       "stock": 90
     },
     {
@@ -30,9 +30,9 @@
       "name": "Fraises Gariguette",
       "description": "Fraises parfumées, barquette de 500 g.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/PerfectStrawberry.jpg?width=600",
-      "price": 4.5,
+      "price": 4.53,
       "unit": "barquette 500 g",
-      "categoryId": 1,
+      "category": "Fruits",
       "stock": 35
     },
     {
@@ -40,9 +40,9 @@
       "name": "Oranges à jus",
       "description": "Oranges juteuses d'Espagne, idéales pour le jus du matin.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Oranges_and_orange_juice.jpg?width=600",
-      "price": 2.2,
+      "price": 2.28,
       "unit": "kg",
-      "categoryId": 1,
+      "category": "Fruits",
       "stock": 150
     },
     {
@@ -50,9 +50,9 @@
       "name": "Tomates grappe",
       "description": "Tomates rondes mûries sur pied, goût intense.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tomato_je.jpg?width=600",
-      "price": 3.8,
+      "price": 3.83,
       "unit": "kg",
-      "categoryId": 2,
+      "category": "Légumes",
       "stock": 70
     },
     {
@@ -60,9 +60,9 @@
       "name": "Carottes",
       "description": "Carottes croquantes cultivées localement.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Carrots_of_many_colors.jpg?width=600",
-      "price": 1.6,
+      "price": 1.68,
       "unit": "kg",
-      "categoryId": 2,
+      "category": "Légumes",
       "stock": 200
     },
     {
@@ -70,9 +70,9 @@
       "name": "Courgettes",
       "description": "Courgettes tendres, parfaites grillées ou en gratin.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Zucchini-Whole.jpg?width=600",
-      "price": 2.7,
+      "price": 2.79,
       "unit": "kg",
-      "categoryId": 2,
+      "category": "Légumes",
       "stock": 55
     },
     {
@@ -80,9 +80,9 @@
       "name": "Poivrons rouges",
       "description": "Poivrons charnus et doux.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_bell_pepper.jpg?width=600",
-      "price": 4.2,
+      "price": 4.25,
       "unit": "kg",
-      "categoryId": 2,
+      "category": "Légumes",
       "stock": 0
     },
     {
@@ -90,9 +90,9 @@
       "name": "Curcuma en poudre",
       "description": "Curcuma moulu aux notes chaudes et terreuses, sachet de 100 g.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Turmeric-powder.jpg?width=600",
-      "price": 3.5,
+      "price": 3.58,
       "unit": "sachet 100 g",
-      "categoryId": 3,
+      "category": "Épices",
       "stock": 80
     },
     {
@@ -100,9 +100,9 @@
       "name": "Paprika fumé",
       "description": "Paprika doux fumé d'Espagne, pot de 80 g.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Spanishsmokedpaprika.jpg?width=600",
-      "price": 3.9,
+      "price": 3.92,
       "unit": "pot 80 g",
-      "categoryId": 3,
+      "category": "Épices",
       "stock": 64
     },
     {
@@ -110,9 +110,9 @@
       "name": "Cannelle de Ceylan",
       "description": "Bâtons de cannelle de Ceylan, sachet de 50 g.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cinnamomum_verum_spices.jpg?width=600",
-      "price": 4.8,
+      "price": 4.81,
       "unit": "sachet 50 g",
-      "categoryId": 3,
+      "category": "Épices",
       "stock": 45
     },
     {
@@ -120,10 +120,140 @@
       "name": "Poivre noir de Kampot",
       "description": "Poivre noir en grains, arôme puissant, pot de 60 g.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Black_Pepper_IMG_4866_-_02.jpg?width=600",
-      "price": 6.5,
+      "price": 6.54,
       "unit": "pot 60 g",
-      "categoryId": 3,
+      "category": "Épices",
       "stock": 30
+    },
+    {
+      "id": 13,
+      "name": "Poires Conférence",
+      "description": "Poires fondantes et parfumées, idéales à croquer ou pochées.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pears.jpg?width=600",
+      "price": 3.27,
+      "unit": "kg",
+      "category": "Fruits",
+      "stock": 85
+    },
+    {
+      "id": 14,
+      "name": "Raisin blanc",
+      "description": "Raisin de table sans pépins, doux et croquant.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Table_grapes_on_white.jpg?width=600",
+      "price": 4.99,
+      "unit": "kg",
+      "category": "Fruits",
+      "stock": 60
+    },
+    {
+      "id": 15,
+      "name": "Citrons jaunes",
+      "description": "Citrons acidulés non traités, parfaits pour la cuisine et les boissons.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lemon.jpg?width=600",
+      "price": 3.4,
+      "unit": "kg",
+      "category": "Fruits",
+      "stock": 110
+    },
+    {
+      "id": 16,
+      "name": "Kiwis",
+      "description": "Kiwis verts riches en vitamine C, à déguster à la cuillère.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kiwi_aka.jpg?width=600",
+      "price": 4.12,
+      "unit": "kg",
+      "category": "Fruits",
+      "stock": 0
+    },
+    {
+      "id": 17,
+      "name": "Pommes de terre",
+      "description": "Pommes de terre à chair ferme, idéales vapeur, sautées ou au four.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Patates.jpg?width=600",
+      "price": 1.49,
+      "unit": "kg",
+      "category": "Légumes",
+      "stock": 300
+    },
+    {
+      "id": 18,
+      "name": "Brocoli",
+      "description": "Brocoli frais, riche en fibres, à cuire à la vapeur ou au wok.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Broccoli_and_cross_section_edit.jpg?width=600",
+      "price": 3.13,
+      "unit": "kg",
+      "category": "Légumes",
+      "stock": 48
+    },
+    {
+      "id": 19,
+      "name": "Concombres",
+      "description": "Concombres croquants et rafraîchissants pour vos salades.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/ARS_cucumber.jpg?width=600",
+      "price": 1.27,
+      "unit": "pièce",
+      "category": "Légumes",
+      "stock": 95
+    },
+    {
+      "id": 20,
+      "name": "Salade laitue",
+      "description": "Laitue fraîche et tendre, cueillie le jour même.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Romaine_lettuce.jpg/500px-Romaine_lettuce.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "price": 1.58,
+      "unit": "pièce",
+      "category": "Légumes",
+      "stock": 75
+    },
+    {
+      "id": 21,
+      "name": "Gingembre frais",
+      "description": "Racine de gingembre au parfum vif et piquant, pour plats et infusions.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ginger_Root.jpg?width=600",
+      "price": 7.99,
+      "unit": "kg",
+      "category": "Épices",
+      "stock": 40
+    },
+    {
+      "id": 22,
+      "name": "Curcuma frais",
+      "description": "Racines de curcuma frais, à râper dans vos currys et boissons.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Curcuma_longa_roots.jpg?width=600",
+      "price": 9.5,
+      "unit": "kg",
+      "category": "Épices",
+      "stock": 25
+    },
+    {
+      "id": 23,
+      "name": "Mélange 4 poivres",
+      "description": "Poivres noir, blanc, vert et rose en grains, pot de 50 g.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Peppercorn-varieties.jpg?width=600",
+      "price": 5.2,
+      "unit": "pot 50 g",
+      "category": "Épices",
+      "stock": 55
+    },
+    {
+      "id": 24,
+      "name": "Curry doux en poudre",
+      "description": "Mélange d'épices indiennes doux et parfumé, sachet de 100 g.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Spices.jpg?width=600",
+      "price": 3.7,
+      "unit": "sachet 100 g",
+      "category": "Épices",
+      "stock": 70
+    },
+    {
+      "id": 25,
+      "name": "Mélange d'épices du Maroc",
+      "description": "Assortiment d'épices pour tajines et couscous, sachet de 80 g.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Morocco%2C_Spices.JPG?width=600",
+      "price": 4.3,
+      "unit": "sachet 80 g",
+      "category": "Épices",
+      "stock": 38
     }
   ],
   "users": [

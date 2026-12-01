@@ -5,5 +5,6 @@ export interface Product {
   image: string;
   price: number;
   category: string;
-  quantity: number;
+  unit: string;
+  stock: number;
 }
