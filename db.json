@@ -1,0 +1,147 @@
+{
+  "categories": [
+    { "id": 1, "name": "Fruits", "description": "Fruits frais de saison" },
+    { "id": 2, "name": "Légumes", "description": "Légumes frais et locaux" },
+    { "id": 3, "name": "Épices", "description": "Épices et aromates du monde" }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Pommes Gala",
+      "description": "Pommes croquantes et sucrées, cultivées en France. Vendues au kilo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pommes_Gala.JPG?width=600",
+      "price": 2.9,
+      "unit": "kg",
+      "categoryId": 1,
+      "stock": 120
+    },
+    {
+      "id": 2,
+      "name": "Bananes bio",
+      "description": "Bananes biologiques issues du commerce équitable.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Banana-Single.jpg?width=600",
+      "price": 2.4,
+      "unit": "kg",
+      "categoryId": 1,
+      "stock": 90
+    },
+    {
+      "id": 3,
+      "name": "Fraises Gariguette",
+      "description": "Fraises parfumées, barquette de 500 g.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/PerfectStrawberry.jpg?width=600",
+      "price": 4.5,
+      "unit": "barquette 500 g",
+      "categoryId": 1,
+      "stock": 35
+    },
+    {
+      "id": 4,
+      "name": "Oranges à jus",
+      "description": "Oranges juteuses d'Espagne, idéales pour le jus du matin.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Oranges_and_orange_juice.jpg?width=600",
+      "price": 2.2,
+      "unit": "kg",
+      "categoryId": 1,
+      "stock": 150
+    },
+    {
+      "id": 5,
+      "name": "Tomates grappe",
+      "description": "Tomates rondes mûries sur pied, goût intense.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tomato_je.jpg?width=600",
+      "price": 3.8,
+      "unit": "kg",
+      "categoryId": 2,
+      "stock": 70
+    },
+    {
+      "id": 6,
+      "name": "Carottes",
+      "description": "Carottes croquantes cultivées localement.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Carrots_of_many_colors.jpg?width=600",
+      "price": 1.6,
+      "unit": "kg",
+      "categoryId": 2,
+      "stock": 200
+    },
+    {
+      "id": 7,
+      "name": "Courgettes",
+      "description": "Courgettes tendres, parfaites grillées ou en gratin.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Zucchini-Whole.jpg?width=600",
+      "price": 2.7,
+      "unit": "kg",
+      "categoryId": 2,
+      "stock": 55
+    },
+    {
+      "id": 8,
+      "name": "Poivrons rouges",
+      "description": "Poivrons charnus et doux.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_bell_pepper.jpg?width=600",
+      "price": 4.2,
+      "unit": "kg",
+      "categoryId": 2,
+      "stock": 0
+    },
+    {
+      "id": 9,
+      "name": "Curcuma en poudre",
+      "description": "Curcuma moulu aux notes chaudes et terreuses, sachet de 100 g.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Turmeric-powder.jpg?width=600",
+      "price": 3.5,
+      "unit": "sachet 100 g",
+      "categoryId": 3,
+      "stock": 80
+    },
+    {
+      "id": 10,
+      "name": "Paprika fumé",
+      "description": "Paprika doux fumé d'Espagne, pot de 80 g.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Spanishsmokedpaprika.jpg?width=600",
+      "price": 3.9,
+      "unit": "pot 80 g",
+      "categoryId": 3,
+      "stock": 64
+    },
+    {
+      "id": 11,
+      "name": "Cannelle de Ceylan",
+      "description": "Bâtons de cannelle de Ceylan, sachet de 50 g.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cinnamomum_verum_spices.jpg?width=600",
+      "price": 4.8,
+      "unit": "sachet 50 g",
+      "categoryId": 3,
+      "stock": 45
+    },
+    {
+      "id": 12,
+      "name": "Poivre noir de Kampot",
+      "description": "Poivre noir en grains, arôme puissant, pot de 60 g.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Black_Pepper_IMG_4866_-_02.jpg?width=600",
+      "price": 6.5,
+      "unit": "pot 60 g",
+      "categoryId": 3,
+      "stock": 30
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "firstName": "Admin",
+      "lastName": "FreshMarket",
+      "email": "admin@freshmarket.com",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "firstName": "Marie",
+      "lastName": "Dupont",
+      "email": "marie.dupont@example.com",
+      "password": "client123",
+      "role": "client"
+    }
+  ]
+}
