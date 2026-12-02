@@ -1,6 +1,7 @@
 .card {
   transition: transform 0.1s ease-out;
   border-radius: 6px 0px 40px 0px !important;
+  max-height: 400px;
 }
 
 .card-footer {

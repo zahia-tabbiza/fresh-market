@@ -15,12 +15,14 @@ export class Home {
   private productService = inject(ProductService);
 
   products = signal<Product[]>([]);
-  categories = signal<Category[]>([]);
-  keywordSearch = signal<string>('');
   filteredProducts = signal<Product[]>([]);
+
+  // Search Parametres
+  keywordSearch = signal<string>('');
+  orderSearch = signal<string>('');
+  categoriesSearch = signal<string[]>([]);
   ngOnInit() {
     this.getProducts();
-    this.getCategories();
   }
   // Fetch products in DB
   getProducts() {
@@ -29,11 +31,11 @@ export class Home {
       this.filteredProducts.set(data);
     });
   }
-  // Fetch categories in DB
-  getCategories() {
-    this.productService.getProducts().subscribe((data) => {
-      this.categories.set(data);
-    });
+
+  filterAllProducts() {
+    this.searchKeyword(this.keywordSearch());
+    this.filterOrder();
+    this.filterCategory();
   }
 
   // Search by keyword from navbar
@@ -43,7 +45,7 @@ export class Home {
       this.filteredProducts.set(this.products());
     }
     this.filteredProducts.set(
-      this.filteredProducts().filter(
+      this.products().filter(
         (p) =>
           p.name.toLowerCase().startsWith(keyword.toLowerCase()) ||
           p.category.toLowerCase().includes(keyword.toLowerCase()),
@@ -51,15 +53,23 @@ export class Home {
     );
   }
 
+  // Callback Search
   orderAscDesc(order: string) {
+    this.orderSearch.set(order);
+    this.filterAllProducts();
+    return;
+  }
+
+  // Sort Filter
+  filterOrder() {
     // Ascending : Returns array sorted by price
-    if (order === 'asc') {
+    if (this.orderSearch() === 'asc') {
       this.filteredProducts.set(this.filteredProducts().sort(sortAsc));
       return;
     }
 
     // Descending : Returns array sorted by price, reversed
-    if (order === 'des') {
+    if (this.orderSearch() === 'des') {
       this.filteredProducts.set(this.filteredProducts().sort(sortAsc).reverse());
       return;
 
@@ -68,6 +78,7 @@ export class Home {
       this.filteredProducts.set(this.products());
       this.searchKeyword(this.keywordSearch());
     }
+
     function sortAsc(a: Product, b: Product) {
       if (a.price < b.price) {
         return -1;
@@ -77,5 +88,19 @@ export class Home {
       }
       return 0;
     }
+  }
+
+  selectedCategories(selectedValues: string[]) {
+    this.categoriesSearch.set(selectedValues);
+    this.filterAllProducts();
+  }
+
+  filterCategory() {
+    if (!this.categoriesSearch()[0]) {
+      return;
+    }
+    this.filteredProducts.set(
+      this.filteredProducts().filter((p) => this.categoriesSearch().includes(p.category)),
+    );
   }
 }
