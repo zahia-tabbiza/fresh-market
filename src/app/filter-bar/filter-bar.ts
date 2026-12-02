@@ -40,7 +40,7 @@ export class FilterBar {
     console.log('here');
     this.order.emit(value);
   }
-  
+
   clickButton(name: string) {
     if (this.activeCategories().includes(name)) {
       this.activeCategories.set(this.activeCategories().filter((x) => x !== name));
