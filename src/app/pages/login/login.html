@@ -1,1 +1,50 @@
-<p>login works!</p>
+<div class="container mt-5">
+  <div class="card p-4 mx-auto text-center" style="max-width: 400px">
+    @if (login()) {
+      <form>
+        <h3>Connexion</h3>
+        <label class="form-label">Addresse mail</label>
+        <input type="email" placeholder="addresse@gmail.com" class="form-control mb-2" />
+        <label class="form-label">Mot de passe</label>
+        <input
+          placeholder="mot de passe (minimum 8 caractères)"
+          type="password"
+          class="form-control mb-3"
+        />
+        @if (errorMsg()) {
+          <p class="alert alert-danger p-1">{{ errorMsg() }}</p>
+        }
+        <button type="submit" class="btn btn-primary mb-3">Connexion</button>
+        <p>
+          Pas encore de compte?
+          <a (click)="switchLogin()" class="card-link">S'inscrire</a>
+        </p>
+      </form>
+    } @else {
+      <form>
+        <h3>Inscription</h3>
+        <label class="form-label">Prénom</label>
+        <input placeholder="Prénom" type="text" class="form-control mb-2" />
+        <label class="form-label">Nom de famille</label>
+        <input placeholder="Nom de famille" type="text" class="form-control mb-2" />
+        <label class="form-label">Addresse mail</label>
+        <input type="email" placeholder="addresse@gmail.com" class="form-control mb-2" />
+        <label class="form-label">Mot de passe</label>
+        <input
+          placeholder="mot de passe (minimum 8 caractères)"
+          type="password"
+          class="form-control mb-3"
+        />
+        @if (errorMsg()) {
+          <p class="alert alert-danger p-1">{{ errorMsg() }}</p>
+        }
+        <button type="submit" class="btn btn-primary col-6 mb-3">Inscription</button>
+
+        <p>
+          Déjà inscrit?
+          <a (click)="switchLogin()" class="card-link">Se connecter</a>
+        </p>
+      </form>
+    }
+  </div>
+</div>
