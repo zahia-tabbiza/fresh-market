@@ -1,6 +1,7 @@
 body {
   background: #f5feff;
   background: linear-gradient(180deg, rgba(245, 254, 255, 1) 0%, rgba(255, 255, 255, 1) 11%);
+  font-family: 'Noto Sans', sans-serif;
 }
 .btn-circle.btn-xl {
   width: 70px;
@@ -19,4 +20,13 @@ body {
   text-align: center;
   font-size: 18px;
   line-height: 1.42857;
+}
+
+.bg-gradient {
+  background: #779799 !important;
+  background: linear-gradient(
+    90deg,
+    rgba(119, 151, 153, 1) 0%,
+    rgba(79, 118, 120, 1) 100%
+  ) !important;
 }

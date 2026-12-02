@@ -1,0 +1,13 @@
+<div class="filter-bar card p-3">
+  <p class="fw-bold">Rechercher les produits :</p>
+  <div class="search-container">
+    <input
+      #search
+      (keyup)="onInput(search.value)"
+      type="text"
+      class="form-control search-input"
+      placeholder="Search..."
+    />
+    <i class="fas fa-search search-icon"></i>
+  </div>
+</div>

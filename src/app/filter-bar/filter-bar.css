@@ -1,0 +1,26 @@
+.filter-bar {
+  min-height: 75vh;
+  max-width: 300px;
+  border-radius: 0 0 40px;
+  border: none;
+}
+
+.search-container {
+  position: relative;
+}
+
+.search-input {
+  height: 50px;
+  border-radius: 0 0 30px;
+  padding-left: 35px;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #888;
+}
