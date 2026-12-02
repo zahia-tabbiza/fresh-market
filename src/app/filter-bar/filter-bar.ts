@@ -1,4 +1,4 @@
-import { Component, output } from '@angular/core';
+import { Component, output, signal } from '@angular/core';
 
 @Component({
   selector: 'app-filter-bar',
@@ -8,7 +8,16 @@ import { Component, output } from '@angular/core';
 })
 export class FilterBar {
   searchKey = output<string>();
+  order = output<string>();
+  // Search bar keyword callback
   onInput(value: string) {
     this.searchKey.emit(value);
   }
+
+  // Ascending Descending callback
+  onOrderChange(value: string) {
+    console.log("here")
+    this.order.emit(value);
+  }
+  
 }

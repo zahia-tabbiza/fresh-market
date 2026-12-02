@@ -13,8 +13,7 @@
   height: 50px;
   border-radius: 0 0 30px;
   padding-left: 35px;
-  border: none;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  border: 1px solid hsl(0, 0%, 82%);
 }
 
 .search-icon {
@@ -23,4 +22,21 @@
   left: 15px;
   transform: translateY(-50%);
   color: #888;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f9f9f9;
+  min-width: 130px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  padding: 12px 16px;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
 }

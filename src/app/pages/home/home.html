@@ -3,7 +3,8 @@
   <div class="row">
     <!--Liste des filtres-->
     <div class="col-md-2">
-      <app-filter-bar (searchKey)="searchKeyword($event)"> </app-filter-bar>
+      <app-filter-bar (searchKey)="searchKeyword($event)" (order)="orderAscDesc($event)">
+      </app-filter-bar>
     </div>
     <!--Liste des produits-->
 
