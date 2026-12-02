@@ -1,12 +1,24 @@
 {
   "categories": [
-    { "id": "1", "name": "Fruits", "description": "Fruits frais de saison" },
-    { "id": "2", "name": "Légumes", "description": "Légumes frais et locaux" },
-    { "id": "3", "name": "Épices", "description": "Épices et aromates du monde" }
+    {
+      "id": "1",
+      "name": "Fruits",
+      "description": "Fruits frais de saison"
+    },
+    {
+      "id": "2",
+      "name": "Légumes",
+      "description": "Légumes frais et locaux"
+    },
+    {
+      "id": "3",
+      "name": "Épices",
+      "description": "Épices et aromates du monde"
+    }
   ],
   "products": [
     {
-      "id": 1,
+      "id": "1",
       "name": "Pommes Gala",
       "description": "Pommes croquantes et sucrées, cultivées en France. Vendues au kilo.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pommes_Gala.JPG?width=600",
@@ -16,7 +28,7 @@
       "stock": 120
     },
     {
-      "id": 2,
+      "id": "2",
       "name": "Bananes bio",
       "description": "Bananes biologiques issues du commerce équitable.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Banana-Single.jpg?width=600",
@@ -26,7 +38,7 @@
       "stock": 90
     },
     {
-      "id": 3,
+      "id": "3",
       "name": "Fraises Gariguette",
       "description": "Fraises parfumées, barquette de 500 g.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/PerfectStrawberry.jpg?width=600",
@@ -36,7 +48,7 @@
       "stock": 35
     },
     {
-      "id": 4,
+      "id": "4",
       "name": "Oranges à jus",
       "description": "Oranges juteuses d'Espagne, idéales pour le jus du matin.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Oranges_and_orange_juice.jpg?width=600",
@@ -46,7 +58,7 @@
       "stock": 150
     },
     {
-      "id": 5,
+      "id": "5",
       "name": "Tomates grappe",
       "description": "Tomates rondes mûries sur pied, goût intense.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tomato_je.jpg?width=600",
@@ -56,7 +68,7 @@
       "stock": 70
     },
     {
-      "id": 6,
+      "id": "6",
       "name": "Carottes",
       "description": "Carottes croquantes cultivées localement.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Carrots_of_many_colors.jpg?width=600",
@@ -66,7 +78,7 @@
       "stock": 200
     },
     {
-      "id": 7,
+      "id": "7",
       "name": "Courgettes",
       "description": "Courgettes tendres, parfaites grillées ou en gratin.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Zucchini-Whole.jpg?width=600",
@@ -76,7 +88,7 @@
       "stock": 55
     },
     {
-      "id": 8,
+      "id": "8",
       "name": "Poivrons rouges",
       "description": "Poivrons charnus et doux.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_bell_pepper.jpg?width=600",
@@ -86,7 +98,7 @@
       "stock": 0
     },
     {
-      "id": 9,
+      "id": "9",
       "name": "Curcuma en poudre",
       "description": "Curcuma moulu aux notes chaudes et terreuses, sachet de 100 g.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Turmeric-powder.jpg?width=600",
@@ -96,7 +108,7 @@
       "stock": 80
     },
     {
-      "id": 10,
+      "id": "10",
       "name": "Paprika fumé",
       "description": "Paprika doux fumé d'Espagne, pot de 80 g.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Spanishsmokedpaprika.jpg?width=600",
@@ -106,7 +118,7 @@
       "stock": 64
     },
     {
-      "id": 11,
+      "id": "11",
       "name": "Cannelle de Ceylan",
       "description": "Bâtons de cannelle de Ceylan, sachet de 50 g.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cinnamomum_verum_spices.jpg?width=600",
@@ -116,7 +128,7 @@
       "stock": 45
     },
     {
-      "id": 12,
+      "id": "12",
       "name": "Poivre noir de Kampot",
       "description": "Poivre noir en grains, arôme puissant, pot de 60 g.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Black_Pepper_IMG_4866_-_02.jpg?width=600",
@@ -126,7 +138,7 @@
       "stock": 30
     },
     {
-      "id": 13,
+      "id": "13",
       "name": "Poires Conférence",
       "description": "Poires fondantes et parfumées, idéales à croquer ou pochées.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pears.jpg?width=600",
@@ -136,7 +148,7 @@
       "stock": 85
     },
     {
-      "id": 14,
+      "id": "14",
       "name": "Raisin blanc",
       "description": "Raisin de table sans pépins, doux et croquant.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Table_grapes_on_white.jpg?width=600",
@@ -146,7 +158,7 @@
       "stock": 60
     },
     {
-      "id": 15,
+      "id": "15",
       "name": "Citrons jaunes",
       "description": "Citrons acidulés non traités, parfaits pour la cuisine et les boissons.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lemon.jpg?width=600",
@@ -156,7 +168,7 @@
       "stock": 110
     },
     {
-      "id": 16,
+      "id": "16",
       "name": "Kiwis",
       "description": "Kiwis verts riches en vitamine C, à déguster à la cuillère.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kiwi_aka.jpg?width=600",
@@ -166,7 +178,7 @@
       "stock": 0
     },
     {
-      "id": 17,
+      "id": "17",
       "name": "Pommes de terre",
       "description": "Pommes de terre à chair ferme, idéales vapeur, sautées ou au four.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Patates.jpg?width=600",
@@ -176,7 +188,7 @@
       "stock": 300
     },
     {
-      "id": 18,
+      "id": "18",
       "name": "Brocoli",
       "description": "Brocoli frais, riche en fibres, à cuire à la vapeur ou au wok.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Broccoli_and_cross_section_edit.jpg?width=600",
@@ -186,7 +198,7 @@
       "stock": 48
     },
     {
-      "id": 19,
+      "id": "19",
       "name": "Concombres",
       "description": "Concombres croquants et rafraîchissants pour vos salades.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/ARS_cucumber.jpg?width=600",
@@ -196,7 +208,7 @@
       "stock": 95
     },
     {
-      "id": 20,
+      "id": "20",
       "name": "Salade laitue",
       "description": "Laitue fraîche et tendre, cueillie le jour même.",
       "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Romaine_lettuce.jpg/500px-Romaine_lettuce.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
@@ -206,7 +218,7 @@
       "stock": 75
     },
     {
-      "id": 21,
+      "id": "21",
       "name": "Gingembre frais",
       "description": "Racine de gingembre au parfum vif et piquant, pour plats et infusions.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ginger_Root.jpg?width=600",
@@ -216,7 +228,7 @@
       "stock": 40
     },
     {
-      "id": 22,
+      "id": "22",
       "name": "Curcuma frais",
       "description": "Racines de curcuma frais, à râper dans vos currys et boissons.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Curcuma_longa_roots.jpg?width=600",
@@ -226,7 +238,7 @@
       "stock": 25
     },
     {
-      "id": 23,
+      "id": "23",
       "name": "Mélange 4 poivres",
       "description": "Poivres noir, blanc, vert et rose en grains, pot de 50 g.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Peppercorn-varieties.jpg?width=600",
@@ -236,7 +248,7 @@
       "stock": 55
     },
     {
-      "id": 24,
+      "id": "24",
       "name": "Curry doux en poudre",
       "description": "Mélange d'épices indiennes doux et parfumé, sachet de 100 g.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Spices.jpg?width=600",
@@ -246,7 +258,7 @@
       "stock": 70
     },
     {
-      "id": 25,
+      "id": "25",
       "name": "Mélange d'épices du Maroc",
       "description": "Assortiment d'épices pour tajines et couscous, sachet de 80 g.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Morocco%2C_Spices.JPG?width=600",
@@ -254,11 +266,21 @@
       "unit": "sachet 80 g",
       "category": "Épices",
       "stock": 38
+    },
+    {
+      "name": "Jus de fruit",
+      "description": "Un jus de fruit sain",
+      "price": 18.3,
+      "unit": "Une bouteille de 500mL",
+      "category": "Fruits",
+      "stock": 10,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbOCam66wCqAKDleBIR1b4-lDjxJK-Rz_MpAQSzG_PTg&s=10",
+      "id": "m8AEIv1XbpI"
     }
   ],
   "users": [
     {
-      "id": 1,
+      "id": "1",
       "firstName": "Admin",
       "lastName": "FreshMarket",
       "email": "admin@freshmarket.com",
@@ -266,12 +288,13 @@
       "role": "admin"
     },
     {
-      "id": 2,
+      "id": "2",
       "firstName": "Marie",
       "lastName": "Dupont",
       "email": "marie.dupont@example.com",
       "password": "client123",
       "role": "client"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

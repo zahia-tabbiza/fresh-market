@@ -16,4 +16,14 @@ export class ProductService {
   getCategories() {
     return this.http.get<Category[]>(`${this.apiUrl}/categories`);
   }
+
+  addProduct(product: Omit<Product, 'id'>) {
+    return this.http.post<Product>(`${this.apiUrl}/products`, product);
+  }
+  addCategory(category: Omit<Category, 'id'>) {
+    return this.http.post<Category>(`${this.apiUrl}/categories`, category);
+  }
+  deleteProduct(id: string) {
+    return this.http.delete(`${this.apiUrl}/products/${id}`);
+  }
 }

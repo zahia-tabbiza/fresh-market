@@ -1,0 +1,68 @@
+<div class="container mt-5">
+  <h3>Ajouter un nouveau produit</h3>
+  <form (ngSubmit)="addProduct()" ngNativeValidate>
+    <label class="form-label">Nom du produit</label>
+    <input
+      type="text"
+      placeholder="Ex : Oranges à jus..."
+      class="form-control"
+      required
+      name="name"
+      [(ngModel)]="name"
+    />
+
+    <label class="form-label">Description du produit</label>
+    <textarea class="form-control" required name="description" [(ngModel)]="description"></textarea>
+
+    <label class="form-label">Prix de l'article</label>
+    <input
+      type="number"
+      step=".01"
+      class="form-control"
+      name="price"
+      required
+      [(ngModel)]="price"
+    />
+
+    <label class="form-label">Unité</label>
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Ex : Sachet de 100g..."
+      required
+      name="unit"
+      [(ngModel)]="unit"
+    />
+
+    <label class="form-label">Catégorie</label>
+    <select class="form-select" name="category" required [(ngModel)]="category">
+      <option value="">Choisir une catégorie</option>
+      @for (c of categories(); track c.id) {
+        <option [value]="c.name">{{ c.name }}</option>
+      }
+    </select>
+
+    <label class="form-label">Quantité en stock</label>
+    <input type="number" class="form-control" step="1" required name="stock" [(ngModel)]="stock" />
+
+    <label class="form-label">Image du produit</label>
+    <input
+      type="text"
+      class="form-control"
+      required
+      name="image"
+      [(ngModel)]="image"
+      (input)="imagePreload.set(image)"
+    />
+    @if (imagePreload()) {
+      <img
+        [src]="imagePreload()"
+        alt="Aperçu"
+        class="img-thumbnail my-2"
+        style="max-height: 150px; display: block"
+      />
+    }
+
+    <button type="submit" class="btn btn-primary mt-3">Ajouter le produit</button>
+  </form>
+</div>
