@@ -1,18 +1,34 @@
 <div class="container mt-5">
   <h2 class="mb-4">Liste des produits</h2>
-  <div class="flex">
-    <!--Liste des filtres-->
-    <div class="col-2"></div>
-    <!--Liste des produits-->
+  <div class="row">
+    <div class="col-md-2">
+      <app-filter-bar
+        (searchKey)="searchKeyword($event)"
+        (order)="orderAscDesc($event)"
+        (filterCategory)="selectedCategories($event)"
+      >
+      </app-filter-bar>
+    </div>
 
-    <div class="row d-flex col-10">
-      @for (product of products(); track product.id) {
-        <div class="col-md-3 m-1">
+    <div class="row d-flex col-md-10">
+      @for (product of pagedProducts(); track product.id) {
+        <div class="col-md-3 mb-4">
           <app-product-card [product]="product"></app-product-card>
         </div>
       } @empty {
         <p>Aucun produit disponible.</p>
       }
+
+      <div class="col-12">
+        <mat-paginator
+          [length]="filteredProducts().length"
+          [pageSize]="pageSize()"
+          [pageIndex]="pageIndex()"
+          [pageSizeOptions]="[12, 24, 100]"
+          (page)="onPageChange($event)"
+        >
+        </mat-paginator>
+      </div>
     </div>
   </div>
 </div>

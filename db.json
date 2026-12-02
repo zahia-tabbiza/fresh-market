@@ -1,8 +1,8 @@
 {
   "categories": [
-    { "id": "Fruits", "description": "Fruits frais de saison" },
-    { "id": "Légumes", "description": "Légumes frais et locaux" },
-    { "id": "Épices", "description": "Épices et aromates du monde" }
+    { "id": "1", "name": "Fruits", "description": "Fruits frais de saison" },
+    { "id": "2", "name": "Légumes", "description": "Légumes frais et locaux" },
+    { "id": "3", "name": "Épices", "description": "Épices et aromates du monde" }
   ],
   "products": [
     {
