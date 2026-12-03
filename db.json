@@ -18,14 +18,14 @@
   ],
   "products": [
     {
-      "id": "1",
-      "name": "Pommes Gala",
-      "description": "Pommes croquantes et sucrées, cultivées en France. Vendues au kilo.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pommes_Gala.JPG?width=600",
-      "price": 2.94,
+      "name": "Pommes Gala France",
+      "description": "Pommes croquantes et sucrées, cultivées en France. Vendues au kilo. ",
+      "price": 2.97,
       "unit": "kg",
       "category": "Fruits",
-      "stock": 120
+      "stock": 120,
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pommes_Gala.JPG?width=600",
+      "id": "1"
     },
     {
       "id": "2",
@@ -266,16 +266,6 @@
       "unit": "sachet 80 g",
       "category": "Épices",
       "stock": 38
-    },
-    {
-      "name": "Jus de fruit",
-      "description": "Un jus de fruit sain",
-      "price": 18.3,
-      "unit": "Une bouteille de 500mL",
-      "category": "Fruits",
-      "stock": 10,
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbOCam66wCqAKDleBIR1b4-lDjxJK-Rz_MpAQSzG_PTg&s=10",
-      "id": "m8AEIv1XbpI"
     }
   ],
   "users": [
@@ -293,7 +283,26 @@
       "lastName": "Dupont",
       "email": "marie.dupont@example.com",
       "password": "client123",
+      "cart": [],
       "role": "client"
+    },
+    {
+      "firstName": "Camille",
+      "lastName": "Legrand",
+      "email": "camille@gmail.com",
+      "password": "motdepasse",
+      "role": "client",
+      "cart": [],
+      "id": "4ir1Fj2pN-g"
+    },
+    {
+      "firstName": "Matéo",
+      "lastName": "Bernard",
+      "email": "mateo@gmail.com",
+      "password": "mateo123",
+      "role": "client",
+      "cart": [],
+      "id": "qi70sUgP8Zg"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -1,7 +1,7 @@
 <div class="container mt-5">
   <h2 class="mb-4">Liste des produits</h2>
   <div class="row">
-    <div class="col-md-2">
+    <div class="col-md-3">
       <app-filter-bar
         (searchKey)="searchKeyword($event)"
         (order)="orderAscDesc($event)"
@@ -10,9 +10,9 @@
       </app-filter-bar>
     </div>
 
-    <div class="row d-flex col-md-10">
+    <div class="row d-flex col-md-9">
       @for (product of pagedProducts(); track product.id) {
-        <div class="col-md-3 mb-4">
+        <div class="col-md-4 mb-4">
           <app-product-card [product]="product"></app-product-card>
         </div>
       } @empty {

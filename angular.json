@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "flesh-market": {
+    "fresh-market": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -54,10 +54,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "flesh-market:build:production"
+              "buildTarget": "fresh-market:build:production"
             },
             "development": {
-              "buildTarget": "flesh-market:build:development"
+              "buildTarget": "fresh-market:build:development"
             }
           },
           "defaultConfiguration": "development"

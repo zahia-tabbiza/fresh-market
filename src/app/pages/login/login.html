@@ -1,15 +1,26 @@
 <div class="container mt-5">
   <div class="card p-4 mx-auto text-center" style="max-width: 400px">
     @if (login()) {
-      <form>
+      <form #f="ngForm" (ngSubmit)="onLogin()" ngNativeValidate>
         <h3>Connexion</h3>
         <label class="form-label">Addresse mail</label>
-        <input type="email" placeholder="addresse@gmail.com" class="form-control mb-2" />
+        <input
+          type="email"
+          placeholder="addresse@gmail.com"
+          class="form-control mb-2"
+          name="email"
+          required
+          [(ngModel)]="email"
+        />
         <label class="form-label">Mot de passe</label>
         <input
           placeholder="mot de passe (minimum 8 caractères)"
           type="password"
           class="form-control mb-3"
+          name="password"
+          required
+          minlength="8"
+          [(ngModel)]="password"
         />
         @if (errorMsg()) {
           <p class="alert alert-danger p-1">{{ errorMsg() }}</p>
@@ -21,19 +32,44 @@
         </p>
       </form>
     } @else {
-      <form>
+      <form #f="ngForm" (ngSubmit)="onRegister()" ngNativeValidate>
         <h3>Inscription</h3>
         <label class="form-label">Prénom</label>
-        <input placeholder="Prénom" type="text" class="form-control mb-2" />
+        <input
+          placeholder="Prénom"
+          type="text"
+          class="form-control mb-2"
+          name="firstName"
+          required
+          [(ngModel)]="firstName"
+        />
         <label class="form-label">Nom de famille</label>
-        <input placeholder="Nom de famille" type="text" class="form-control mb-2" />
+        <input
+          placeholder="Nom de famille"
+          type="text"
+          class="form-control mb-2"
+          name="lastName"
+          required
+          [(ngModel)]="lastName"
+        />
         <label class="form-label">Addresse mail</label>
-        <input type="email" placeholder="addresse@gmail.com" class="form-control mb-2" />
+        <input
+          type="email"
+          placeholder="addresse@gmail.com"
+          class="form-control mb-2"
+          name="email"
+          required
+          [(ngModel)]="email"
+        />
         <label class="form-label">Mot de passe</label>
         <input
           placeholder="mot de passe (minimum 8 caractères)"
           type="password"
           class="form-control mb-3"
+          name="password"
+          required
+          minlength="8"
+          [(ngModel)]="password"
         />
         @if (errorMsg()) {
           <p class="alert alert-danger p-1">{{ errorMsg() }}</p>

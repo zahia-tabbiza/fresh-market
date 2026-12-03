@@ -1,4 +1,4 @@
-<div class="card p-0 h-100 ">
+<div class="card p-0 h-100">
   <div class="card-img rounded-0">
     <img
       class="rounded-top img-fluid"
@@ -22,8 +22,17 @@
   </div>
   <div class="card-footer d-flex justify-content-between p-3 align-items-center">
     <a class="card-link" href="#">Voir les détails</a>
-    <button class="btn btn-primary text-white btn-circle">
-      <i class="fa-solid fa-cart-shopping"></i>
-    </button>
+    @if (authService.role() == 'admin') {
+      <button
+        class="btn btn-warning text-white btn-circle"
+        [routerLink]="['/product/modify', product().id]"
+      >
+        <i class="fa-solid fa-pencil"></i>
+      </button>
+    } @else {
+      <button class="btn btn-primary text-white btn-circle">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </button>
+    }
   </div>
 </div>

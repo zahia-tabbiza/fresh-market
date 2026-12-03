@@ -3,10 +3,16 @@
     >FreshMarket <i class="fa-solid fa-leaf"></i
   ></a>
   <div class="navbar-nav flex-row gap-4">
-    <a class="btn btn-primary text-white fw-bold" routerLink="/product/add">
-      <i class="fa-solid fa-plus"></i> Ajouter un produit
-    </a>
+    @if (authService.role() === 'admin') {
+      <a class="btn btn-primary text-white fw-bold" routerLink="/product/add">
+        <i class="fa-solid fa-plus"></i> Ajouter un produit
+      </a>
+    }
 
-    <a class="nav-link" routerLink="/login">Login</a>
+    @if (authService.isAuthenticated()) {
+      <button class="nav-link" (click)="logout()">Logout</button>
+    } @else {
+      <a class="nav-link" routerLink="/login">Login</a>
+    }
   </div>
 </nav>
