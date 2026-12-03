@@ -11,7 +11,8 @@
     } @else {
       <a
         class="btn btn-warning text-white fw-semibold rounded-pill px-4 position-relative"
-        routerLink="/"
+        (click)="redirectCart()"
+        style="cursor: pointer"
       >
         <i class="fa-solid fa-cart-shopping me-2"></i>Panier
         <span
@@ -29,3 +30,6 @@
     }
   </div>
 </nav>
+@if (showLogin()) {
+  <app-login-required (close)="closeLogin()" />
+}

@@ -17,7 +17,7 @@
     },
     {
       "id": "KjY0mJhaScg",
-      "name": "Noix",
+      "name": "Noix;",
       "description": "Des noix délicieuses"
     }
   ],
@@ -318,11 +318,7 @@
         },
         {
           "productId": "5",
-          "quantity": 1
-        },
-        {
-          "productId": "8",
-          "quantity": 1
+          "quantity": 3
         },
         {
           "productId": "7",

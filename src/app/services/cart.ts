@@ -12,6 +12,8 @@ export class CartService {
   private apiUrl = 'http://localhost:3000/users';
   cart = signal<ProductCart[]>([]);
 
+
+    
   // Add new item in cart
   async addProductToCart(userId: string, product: ProductCart, stock: number) {
     if (!userId || !product) {
@@ -35,7 +37,6 @@ export class CartService {
     this.cart.set(newCart);
   }
 
-  // Updates the quantity
   // Updates the quantity
   async updateFromCart(userId: string, productId: string, newQuantity: number, stock: number) {
     if (!userId || !productId || newQuantity < 1) {
