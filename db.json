@@ -18,14 +18,14 @@
   ],
   "products": [
     {
-      "name": "Pommes Gala France",
-      "description": "Pommes croquantes et sucrées, cultivées en France. Vendues au kilo. ",
-      "price": 2.97,
-      "unit": "kg",
-      "category": "Fruits",
-      "stock": 120,
+      "id": "1",
+      "name": "Pommes Gala",
+      "description": "Pommes croquantes et sucrées, cultivées en France. Vendues au kilo.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pommes_Gala.JPG?width=600",
-      "id": "1"
+      "price": 2.9,
+      "unit": "kg",
+      "categoryId": 1,
+      "stock": 120
     },
     {
       "id": "2",

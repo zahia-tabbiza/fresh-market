@@ -3,7 +3,7 @@ import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { ProductService } from '../../services/products';
 import { Product } from '../../models/product';
 import { ProductCard } from '../../components/product-card/product-card';
-import { FilterBar } from '../../filter-bar/filter-bar';
+import { FilterBar } from '../../components/filter-bar/filter-bar';
 
 @Component({
   selector: 'app-home',

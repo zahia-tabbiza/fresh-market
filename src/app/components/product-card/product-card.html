@@ -21,7 +21,7 @@
     </div>
   </div>
   <div class="card-footer d-flex justify-content-between p-3 align-items-center">
-    <a class="card-link" href="#">Voir les détails</a>
+    <a class="card-link" (click)="onDetail()" style="cursor: pointer">Voir les détails</a>
     @if (authService.role() == 'admin') {
       <button
         class="btn btn-warning text-white btn-circle"
@@ -36,3 +36,7 @@
     }
   </div>
 </div>
+
+@if (productDetail()) {
+  <app-detail-card [product]="product()" (close)="onCloseDetail()"></app-detail-card>
+}

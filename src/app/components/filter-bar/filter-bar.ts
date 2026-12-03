@@ -1,6 +1,6 @@
 import { Component, inject, Input, input, output, signal } from '@angular/core';
-import { Category } from '../models/category';
-import { ProductService } from '../services/products';
+import { Category } from '../../models/category';
+import { ProductService } from '../../services/products';
 
 @Component({
   selector: 'app-filter-bar',

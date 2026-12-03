@@ -1,0 +1,18 @@
+.detail-img {
+  object-fit: cover;
+}
+
+.detail-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+}
+
+.detail-category {
+  letter-spacing: 0.08em;
+}
+
+.detail-backdrop {
+  backdrop-filter: blur(3px);
+}

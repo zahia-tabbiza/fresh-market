@@ -4,6 +4,7 @@
   ></a>
   <div class="navbar-nav flex-row gap-4">
     @if (authService.role() === 'admin') {
+      <a class="nav-link" routerLink="/tableauDeBord">Tableau de bord</a>
       <a class="btn btn-primary text-white fw-bold" routerLink="/product/add">
         <i class="fa-solid fa-plus"></i> Ajouter un produit
       </a>

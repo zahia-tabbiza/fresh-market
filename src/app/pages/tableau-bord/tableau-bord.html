@@ -1,0 +1,67 @@
+<div class="container mt-5">
+  <h2 class="mb-4">Tableau de bord</h2>
+
+  <h4>Liste des catégories</h4>
+
+  <form class="row g-2 mb-4" (ngSubmit)="addCategory()" ngNativeValidate>
+    <div class="col-md-4">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Nom de la catégorie"
+        name="name"
+        required
+        [(ngModel)]="name"
+      />
+    </div>
+    <div class="col-md-6">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Description"
+        name="description"
+        required
+        [(ngModel)]="description"
+      />
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary w-100">
+        <i class="fa-solid fa-plus me-1"></i>Ajouter
+      </button>
+    </div>
+  </form>
+
+  @if (errorMsg()) {
+    <p class="alert alert-danger p-2">{{ errorMsg() }}</p>
+  }
+  @if (successMsg()) {
+    <p class="alert alert-success p-2">{{ successMsg() }}</p>
+  }
+  <ul class="list-group">
+    @for (c of categories(); track c.id) {
+      <li class="list-group-item">
+        <div class="row g-2 align-items-center">
+          <div class="col-md-4">
+            <input type="text" class="form-control" [value]="c.name" #n />
+          </div>
+          <div class="col-md-6">
+            <input type="text" class="form-control" [value]="c.description" #d />
+          </div>
+          <div class="col-md-2 d-flex gap-2 justify-content-end">
+            <button
+              class="btn btn-warning text-white"
+              (click)="updateCategory(c, n.value, d.value)"
+            >
+              <i class="fa-solid fa-floppy-disk"></i>
+            </button>
+            <button class="btn btn-danger" (click)="deleteCategory(c)">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      </li>
+    } @empty {
+      <li class="list-group-item text-muted">Aucune catégorie</li>
+    }
+  </ul>
+</div>

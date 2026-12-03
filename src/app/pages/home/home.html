@@ -12,7 +12,7 @@
 
     <div class="row d-flex col-md-9">
       @for (product of pagedProducts(); track product.id) {
-        <div class="col-md-4 mb-4">
+        <div class="mb-5" style="max-width: 33%; min-width: 30%">
           <app-product-card [product]="product"></app-product-card>
         </div>
       } @empty {
