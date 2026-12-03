@@ -15,7 +15,7 @@
 
         <div class="col-md-6 d-flex flex-column p-4 p-lg-5">
           <span class="text-uppercase text-muted small fw-semibold detail-category">
-            {{ product().category }}
+            {{ categoryName() }}
           </span>
           <h3 class="fw-bold mt-1 mb-3">{{ product().name }}</h3>
 
@@ -42,6 +42,37 @@
             <p class="display-6 fw-bold mb-3">
               {{ product().price.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' }) }}
             </p>
+
+            @if (product().stock > 0) {
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="text-muted">Quantité</span>
+                <div class="input-group w-auto">
+                  <button
+                    class="btn btn-outline-secondary"
+                    [disabled]="quantity <= 1"
+                    (click)="decrease()"
+                  >
+                    <i class="fa-solid fa-minus"></i>
+                  </button>
+                  <input
+                    type="number"
+                    class="form-control text-center quantity-input"
+                    min="1"
+                    [max]="product().stock"
+                    [(ngModel)]="quantity"
+                    (change)="checkQuantity()"
+                  />
+                  <button
+                    class="btn btn-outline-secondary"
+                    [disabled]="quantity >= product().stock"
+                    (click)="increase()"
+                  >
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
+                </div>
+              </div>
+            }
+
             <button
               class="btn btn-primary btn-lg w-100 p-1"
               [disabled]="product().stock === 0"

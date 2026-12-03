@@ -29,7 +29,7 @@
   <select class="form-select" name="category" required [(ngModel)]="category">
     <option value="">Choisir une catégorie</option>
     @for (c of categories(); track c.id) {
-      <option [value]="c.name">{{ c.name }}</option>
+      <option [value]="c.id">{{ c.name }}</option>
     }
   </select>
 

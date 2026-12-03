@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { ProductService } from '../../services/products';
 import { Product } from '../../models/product';
+import { Category } from '../../models/category';
 import { ProductCard } from '../../components/product-card/product-card';
 import { FilterBar } from '../../components/filter-bar/filter-bar';
 
@@ -15,6 +16,7 @@ export class Home {
   private productService = inject(ProductService);
 
   products = signal<Product[]>([]);
+  categories = signal<Category[]>([]);
   filteredProducts = signal<Product[]>([]);
 
   pageSize = signal<number>(12);
@@ -31,6 +33,7 @@ export class Home {
 
   ngOnInit() {
     this.getProducts();
+    this.getCategories();
   }
 
   getProducts() {
@@ -38,6 +41,10 @@ export class Home {
       this.products.set(data);
       this.filterAllProducts();
     });
+  }
+
+  getCategories() {
+    this.productService.getCategories().subscribe((data) => this.categories.set(data));
   }
 
   onPageChange(event: PageEvent) {
@@ -60,9 +67,11 @@ export class Home {
   filterKeyword() {
     const k = this.keywordSearch().toLowerCase();
     this.filteredProducts.set(
-      this.products().filter(
-        (p) => p.name.toLowerCase().startsWith(k) || p.category.toLowerCase().includes(k),
-      ),
+      this.products().filter((p) => {
+        const cat = this.categories().find((c) => c.id === p.category);
+        const catName = cat ? cat.name.toLowerCase() : '';
+        return p.name.toLowerCase().startsWith(k) || catName.includes(k);
+      }),
     );
   }
 

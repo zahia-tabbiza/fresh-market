@@ -1,0 +1,21 @@
+<div class="modal d-block" tabindex="-1" role="dialog" aria-modal="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Connexion requise</h5>
+        <button type="button" class="btn-close" aria-label="Fermer" (click)="onClose()"></button>
+      </div>
+
+      <div class="modal-body">
+        <p class="mb-0">Vous devez être connecté pour ajouter un produit au panier.</p>
+      </div>
+
+      <div class="modal-footer border-0 justify-content-between">
+        <button class="btn btn-outline-secondary" (click)="onClose()">Plus tard</button>
+        <a class="btn btn-primary px-4" routerLink="/login">Se connecter</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop fade show"></div>

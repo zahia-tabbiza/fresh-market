@@ -30,7 +30,10 @@
         <i class="fa-solid fa-pencil"></i>
       </button>
     } @else {
-      <button class="btn btn-primary text-white btn-circle">
+      <button
+        class="btn btn-primary text-white btn-circle"
+        (click)="onAddToCart({ productId: product().id, quantity: 1 })"
+      >
         <i class="fa-solid fa-cart-shopping"></i>
       </button>
     }
@@ -38,5 +41,12 @@
 </div>
 
 @if (productDetail()) {
-  <app-detail-card [product]="product()" (close)="onCloseDetail()"></app-detail-card>
+  <app-detail-card
+    [product]="product()"
+    (close)="onCloseDetail()"
+    (addToCart)="onAddToCart($event)"
+  />
+}
+@if (showLogin()) {
+  <app-login-required (close)="closeLogin()" />
 }

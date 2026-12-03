@@ -1,4 +1,4 @@
-import { Component, inject, Input, input, output, signal } from '@angular/core';
+import { Component, inject, output, signal } from '@angular/core';
 import { Category } from '../../models/category';
 import { ProductService } from '../../services/products';
 
@@ -11,43 +11,30 @@ import { ProductService } from '../../services/products';
 export class FilterBar {
   private productService = inject(ProductService);
 
-  // Signals
   categories = signal<Category[]>([]);
   activeCategories = signal<string[]>([]);
 
-  // Outputs
   searchKey = output<string>();
   order = output<string>();
   filterCategory = output<string[]>();
-  // Init
+
   ngOnInit() {
-    this.getCategories();
+    this.productService.getCategories().subscribe((data) => this.categories.set(data));
   }
 
-  getCategories() {
-    this.productService.getCategories().subscribe((data) => {
-      this.categories.set(data);
-      console.log(this.categories());
-    });
-  }
-  // Search bar keyword callback
   onInput(value: string) {
     this.searchKey.emit(value);
   }
 
-  // Ascending Descending callback
   onOrderChange(value: string) {
-    console.log('here');
     this.order.emit(value);
   }
 
-  clickButton(name: string) {
-    if (this.activeCategories().includes(name)) {
-      this.activeCategories.set(this.activeCategories().filter((x) => x !== name));
-      console.log(this.activeCategories());
+  clickButton(id: string) {
+    if (this.activeCategories().includes(id)) {
+      this.activeCategories.set(this.activeCategories().filter((x) => x !== id));
     } else {
-      this.activeCategories.set([...this.activeCategories(), name]);
-      console.log(this.activeCategories());
+      this.activeCategories.set([...this.activeCategories(), id]);
     }
     this.filterCategory.emit(this.activeCategories());
   }

@@ -30,9 +30,9 @@
     <div>
       @for (category of categories(); track category.id) {
         <button
-          (click)="clickButton(category.name)"
+          (click)="clickButton(category.id)"
           class="btn btn-light col-12"
-          [class.active]="activeCategories().includes(category.name)"
+          [class.active]="activeCategories().includes(category.id)"
         >
           {{ category.name }}
         </button>

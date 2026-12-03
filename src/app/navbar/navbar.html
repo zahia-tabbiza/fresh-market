@@ -8,8 +8,20 @@
       <a class="btn btn-primary text-white fw-bold" routerLink="/product/add">
         <i class="fa-solid fa-plus"></i> Ajouter un produit
       </a>
+    } @else {
+      <a
+        class="btn btn-warning text-white fw-semibold rounded-pill px-4 position-relative"
+        routerLink="/"
+      >
+        <i class="fa-solid fa-cart-shopping me-2"></i>Panier
+        <span
+          class="position-absolute top-0 start-100 translate-middle mt-2 badge rounded-pill bg-danger"
+        >
+          {{ cartService.cart().length }}
+          <span class="visually-hidden">articles dans le panier</span>
+        </span>
+      </a>
     }
-
     @if (authService.isAuthenticated()) {
       <button class="nav-link" (click)="logout()">Logout</button>
     } @else {

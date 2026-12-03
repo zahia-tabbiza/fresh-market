@@ -42,17 +42,21 @@ export class ProductService {
   }
 
   // Add a category
-  addCategory(category: Omit<Category, 'id'>) {
-    return this.http.post<Category>(`${this.apiUrl}/categories`, category);
+  async addCategory(category: Omit<Category, 'id'>) {
+    const categories = await firstValueFrom(this.http.get<Category[]>(`${this.apiUrl}/categories`));
+    if (categories.some((c) => c.name.toLowerCase() === category.name.toLowerCase())) {
+      throw new Error('Impossible de créer : Cette catégorie existe déjà.');
+    }
+    return firstValueFrom(this.http.post<Category>(`${this.apiUrl}/categories`, category));
   }
 
   // Deletes a category
   async deleteCategory(category: Category) {
     const products = await firstValueFrom(this.http.get<Product[]>(`${this.apiUrl}/products`));
-
-    if (products.some((p) => p.category === category.name)) {
+    if (products.some((p) => p.category === category.id)) {
       throw new Error('Impossible de supprimer : Cette catégorie contient des produits');
     }
+
     return firstValueFrom(this.http.delete<Category>(`${this.apiUrl}/categories/${category.id}`));
   }
   updateCategory(category: Category) {

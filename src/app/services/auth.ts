@@ -2,6 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { User } from '../models/user';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
+import { CartService } from './cart';
 
 @Injectable({
   providedIn: 'root',
@@ -9,8 +10,9 @@ import { firstValueFrom } from 'rxjs';
 export class AuthService {
   isAuthenticated = signal(false);
   role = signal<string>('');
-  cart = signal<string[]>([]);
+  userId = signal<string>('');
   private http = inject(HttpClient);
+  private cartService = inject(CartService);
 
   private apiUrl = 'http://localhost:3000/users';
 
@@ -20,18 +22,21 @@ export class AuthService {
     if (listAcc.some((u) => u.email === newUser.email)) {
       throw new Error('Email already used');
     }
+    const userAdded = await firstValueFrom(this.http.post<User>(this.apiUrl, newUser));
+    this.userId.set(userAdded.id);
     this.isAuthenticated.set(true);
     this.role.set('client');
-    return firstValueFrom(this.http.post<User>(this.apiUrl, newUser));
+    return userAdded;
   }
 
   async login(email: string, password: string): Promise<boolean> {
     const listAcc = await firstValueFrom(this.http.get<User[]>(this.apiUrl));
-    const user = listAcc.filter((u) => u.email === email && u.password === password);
+    const user = listAcc.find((u) => u.email === email && u.password === password);
     if (user) {
       this.isAuthenticated.set(true);
-      this.cart.set(user[0].cart);
-      this.role.set(user[0].role);
+      this.userId.set(user.id);
+      this.cartService.cart.set(user.cart);
+      this.role.set(user.role);
       return true;
     }
     return false;
@@ -40,6 +45,6 @@ export class AuthService {
   logout(): void {
     this.isAuthenticated.set(false);
     this.role.set('');
-    this.cart.set([]);
+    this.cartService.cart.set([]);
   }
 }

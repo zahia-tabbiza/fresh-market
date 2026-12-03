@@ -54,7 +54,7 @@
             >
               <i class="fa-solid fa-floppy-disk"></i>
             </button>
-            <button class="btn btn-danger" (click)="deleteCategory(c)">
+            <button class="btn btn-danger" (click)="openConfirm(c)">
               <i class="fa-solid fa-trash"></i>
             </button>
           </div>
@@ -65,3 +65,6 @@
     }
   </ul>
 </div>
+@if (categoryToDelete()) {
+  <app-confirm-delete (close)="closeConfirm()" (delete)="deleteCategory()" />
+}

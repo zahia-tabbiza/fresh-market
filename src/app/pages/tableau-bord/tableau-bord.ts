@@ -2,10 +2,11 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Category } from '../../models/category';
 import { ProductService } from '../../services/products';
+import { ConfirmDelete } from '../../components/confirm-delete/confirm-delete';
 
 @Component({
   selector: 'app-tableau-bord',
-  imports: [FormsModule],
+  imports: [FormsModule, ConfirmDelete],
   templateUrl: './tableau-bord.html',
   styleUrl: './tableau-bord.css',
 })
@@ -18,6 +19,7 @@ export class TableauBord {
   name = '';
   description = '';
 
+  categoryToDelete = signal<Category | null>(null);
   ngOnInit() {
     this.getCategories();
   }
@@ -28,18 +30,22 @@ export class TableauBord {
     });
   }
 
-  addCategory() {
+  async addCategory() {
     const newCategory = {
       name: this.name,
       description: this.description,
     };
-    this.productService.addCategory(newCategory).subscribe((data) => {
+    try {
+      const data = await this.productService.addCategory(newCategory);
       this.categories.set([...this.categories(), data]);
+      this.successMsg.set(`Catégorie '${newCategory.name}' ajoutée avec succès.`);
       this.name = '';
       this.description = '';
-
-      this.successMsg.set('Catégorie ajoutée avec succès!');
-    });
+      this.errorMsg.set('');
+    } catch (err: any) {
+      this.successMsg.set('');
+      this.errorMsg.set(err.message);
+    }
   }
 
   updateCategory(category: Category, name: string, description: string) {
@@ -51,7 +57,15 @@ export class TableauBord {
     });
   }
 
-  async deleteCategory(category: Category) {
+  openConfirm(category: Category) {
+    this.categoryToDelete.set(category);
+  }
+
+  closeConfirm() {
+    this.categoryToDelete.set(null);
+  }
+  async deleteCategory() {
+    const category = this.categoryToDelete()!;
     try {
       await this.productService.deleteCategory(category);
       this.categories.set(this.categories().filter((c) => c.id !== category.id));
@@ -59,8 +73,8 @@ export class TableauBord {
 
       this.successMsg.set('Catégorie supprimée avec succès!');
     } catch (err: any) {
-      this.successMsg.set('');
       this.errorMsg.set(err.message);
     }
+    this.closeConfirm();
   }
 }
