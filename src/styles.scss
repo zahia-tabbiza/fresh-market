@@ -1,0 +1,36 @@
+:root {
+  --mat-select-panel-background-color: var(--bs-body-bg);
+  --mat-option-selected-state-layer-color: var(--bs-primary-bg-subtle);
+  --mat-option-hover-state-layer-color: var(--bs-primary-bg-subtle);
+  --mat-option-focus-state-layer-color: var(--bs-primary-bg-subtle);
+  --mat-option-selected-state-label-text-color: var(--bs-primary);
+}
+
+.btn-circle.btn-xl {
+  width: 70px;
+  height: 70px;
+  padding: 10px 16px;
+  border-radius: 35px;
+  font-size: 24px;
+  line-height: 1.33;
+}
+
+.btn-circle {
+  width: 50px;
+  height: 50px;
+  padding: 6px 0px;
+  border-radius: 25px;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.42857;
+}
+
+.bg-gradient {
+  background: #779799 !important;
+  background: linear-gradient(
+    90deg,
+    rgb(251, 255, 255) 0%,
+    rgb(251, 255, 255) 60%,
+    rgb(195, 223, 225) 100%
+  ) !important;
+}

@@ -1,0 +1,23 @@
+<div class="modal d-block" tabindex="-1" role="dialog" aria-modal="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4">
+      <div class="modal-body text-center p-4 p-md-5">
+        <div
+          class="bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3 round-icon"
+        >
+          <i class="fa-solid fa-lock fa-lg"></i>
+        </div>
+        <h5 class="fw-bold mb-2">Connexion requise</h5>
+        <p class="text-secondary mb-4">
+          Vous devez être connecté pour ajouter un produit au panier.
+        </p>
+        <div class="d-flex gap-2 justify-content-center">
+          <button class="btn btn-outline-secondary px-4" (click)="onClose()">Plus tard</button>
+          <button class="btn btn-primary px-4" (click)="navigateLogin()">Se connecter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop fade show"></div>

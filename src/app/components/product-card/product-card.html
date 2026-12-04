@@ -1,3 +1,51 @@
-<div>
-    <
+<div class="card product-card h-100">
+  <div class="product-image">
+    <img [src]="product().image" [alt]="product().name" class="img-fluid" />
+  </div>
+
+  <div class="card-body">
+    <div class="d-flex flex-column justify-content-between h-100">
+      <div>
+        <h5 class="card-title fw-bold">{{ product().name }}</h5>
+        <p class="card-text">{{ product().description }}</p>
+      </div>
+      <p class="product-price mb-0">
+        {{ product().price.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' }) }}
+      </p>
+    </div>
+  </div>
+
+  <div class="card-footer d-flex justify-content-between align-items-center">
+    <a class="card-link text-primary fw-semibold" (click)="onDetail()" style="cursor: pointer">
+      Voir les détails
+    </a>
+
+    @if (authService.role() == 'admin') {
+      <button
+        class="btn btn-warning text-white btn-circle d-inline-flex align-items-center justify-content-center"
+        [routerLink]="['/product/modify', product().id]"
+      >
+        <i class="fa-solid fa-pencil"></i>
+      </button>
+    } @else {
+      <button
+        class="btn btn-primary btn-circle d-inline-flex align-items-center justify-content-center"
+        (click)="onAddToCart({ productId: product().id, quantity: 1 })"
+      >
+        <i class="fa-solid fa-cart-shopping"></i>
+      </button>
+    }
+  </div>
 </div>
+
+@if (productDetail()) {
+  <app-detail-card
+    [product]="product()"
+    (close)="onCloseDetail()"
+    (addToCart)="onAddToCart($event)"
+  />
+}
+
+@if (showLogin()) {
+  <app-login-required (close)="closeLogin()" />
+}

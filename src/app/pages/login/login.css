@@ -1,0 +1,16 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.login-bg {
+  flex-grow: 1;
+  background-color: var(--bs-primary-bg-subtle);
+  background-image: radial-gradient(rgba(var(--bs-primary-rgb), 0.15) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.login-card {
+  max-width: 460px;
+}

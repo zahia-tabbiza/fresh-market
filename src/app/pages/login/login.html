@@ -1,1 +1,131 @@
-<p>login works!</p>
+<div class="login-bg d-flex align-items-center py-5">
+  <div class="container">
+    <div
+      class="card border-0 border-top border-4 border-primary shadow rounded-4 p-4 p-md-5 mx-auto login-card"
+    >
+      @if (login()) {
+        <form #f="ngForm" (ngSubmit)="onLogin()" ngNativeValidate>
+          <div class="text-center mb-4">
+            <span class="badge rounded-pill text-bg-primary text-white mb-3">FreshMarket</span>
+            <h3 class="fw-bold mb-1">Connexion</h3>
+            <p class="text-secondary mb-0">Heureux de vous revoir !</p>
+          </div>
+
+          <label class="form-label">Adresse mail</label>
+          <div class="input-group mb-3">
+            <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+            <input
+              type="email"
+              placeholder="adresse@gmail.com"
+              class="form-control"
+              name="email"
+              required
+              [(ngModel)]="email"
+            />
+          </div>
+
+          <label class="form-label">Mot de passe</label>
+          <div class="input-group mb-3">
+            <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+            <input
+              placeholder="Mot de passe"
+              type="password"
+              class="form-control"
+              name="password"
+              required
+              minlength="8"
+              [(ngModel)]="password"
+            />
+          </div>
+
+          @if (errorMsg()) {
+            <div class="alert alert-danger py-2">{{ errorMsg() }}</div>
+          }
+
+          <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">Connexion</button>
+
+          <p class="text-center text-secondary mb-0">
+            Pas encore de compte ?
+            <a (click)="switchLogin()" class="link-primary fw-semibold" role="button">
+              S'inscrire
+            </a>
+          </p>
+        </form>
+      } @else {
+        <form #f="ngForm" (ngSubmit)="onRegister()" ngNativeValidate>
+          <div class="text-center mb-4">
+            <span class="badge rounded-pill text-bg-primary text-white mb-3">FreshMarket</span>
+            <h3 class="fw-bold mb-1">Inscription</h3>
+            <p class="text-secondary mb-0">Créez votre compte en quelques secondes.</p>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+              <label class="form-label">Prénom</label>
+              <input
+                placeholder="Prénom"
+                type="text"
+                class="form-control"
+                name="firstName"
+                required
+                [(ngModel)]="firstName"
+              />
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Nom de famille</label>
+              <input
+                placeholder="Nom de famille"
+                type="text"
+                class="form-control"
+                name="lastName"
+                required
+                [(ngModel)]="lastName"
+              />
+            </div>
+          </div>
+
+          <label class="form-label">Adresse mail</label>
+          <div class="input-group mb-3">
+            <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+            <input
+              type="email"
+              placeholder="adresse@gmail.com"
+              class="form-control"
+              name="email"
+              required
+              [(ngModel)]="email"
+            />
+          </div>
+
+          <label class="form-label">Mot de passe</label>
+          <div class="input-group mb-1">
+            <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+            <input
+              placeholder="Minimum 8 caractères"
+              type="password"
+              class="form-control"
+              name="password"
+              required
+              minlength="8"
+              [(ngModel)]="password"
+            />
+          </div>
+          <div class="form-text mb-3">8 caractères minimum.</div>
+
+          @if (errorMsg()) {
+            <div class="alert alert-danger py-2">{{ errorMsg() }}</div>
+          }
+
+          <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">Inscription</button>
+
+          <p class="text-center text-secondary mb-0">
+            Déjà inscrit ?
+            <a (click)="switchLogin()" class="link-primary fw-semibold" role="button">
+              Se connecter
+            </a>
+          </p>
+        </form>
+      }
+    </div>
+  </div>
+</div>

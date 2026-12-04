@@ -1,0 +1,4 @@
+<div class="container mt-5">
+  <h3>Ajouter un nouveau produit</h3>
+  <app-product-form (hasChanges)="unsavedChanges = $event" (submitted)="addProduct($event)" />
+</div>

@@ -1,0 +1,73 @@
+.market-navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e8eee8;
+}
+
+.market-navbar .navbar-brand {
+  color: #355d43;
+  font-size: 23px;
+  letter-spacing: -0.5px;
+}
+
+.market-navbar .navbar-brand i {
+  color: #78a582;
+  font-size: 19px;
+}
+
+.market-navbar .nav-link {
+  color: #526457;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.market-navbar .nav-link:hover {
+  color: #648d70;
+}
+
+.btn-market-primary {
+  background-color: #648d70;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-weight: 600;
+}
+
+.btn-market-primary:hover {
+  background-color: #4f765b;
+  color: #fff;
+}
+
+.btn-logout {
+  color: #526457;
+  font-weight: 500;
+  border: 1px solid #dce6dd;
+  border-radius: 6px;
+  padding: 9px 15px;
+}
+
+.btn-logout:hover {
+  background-color: #edf4ee;
+  color: #355d43;
+}
+
+@media (max-width: 576px) {
+  .market-navbar {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .market-navbar .navbar-brand {
+    font-size: 19px;
+  }
+
+  .market-navbar .navbar-nav {
+    gap: 8px !important;
+  }
+
+  .btn-market-primary,
+  .btn-logout {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
