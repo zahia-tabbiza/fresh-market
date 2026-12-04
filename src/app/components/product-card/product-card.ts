@@ -14,30 +14,47 @@ import { LoginRequired } from '../login-required/login-required';
   styleUrl: './product-card.css',
 })
 export class ProductCard {
+  // Auth service determines which elements to show to an admin/client
   authService = inject(AuthService);
+
+  // Cart service allows a product to be added into the cart
   cartService = inject(CartService);
-  productDetail = signal<Product | null>(null);
+
+  // INPUT : All the product info is available to the component
   product = input.required<Product>();
 
+  // MODALS SIGNAL---------------
+  productDetail = signal<Product | null>(null);
+
   showLogin = signal(false);
+
+  // MODALS FUNCTIONS -----
+  // Closes Modal
+  onCloseDetail() {
+    this.productDetail.set(null);
+  }
+  // Allows modal to open with the product details charged
   onDetail() {
     this.productDetail.set(this.product());
   }
 
-  onCloseDetail() {
-    this.productDetail.set(null);
-  }
-
+  // Closes prompt asking user to login
   closeLogin() {
     this.showLogin.set(false);
   }
 
+  // Add item to cart
   async onAddToCart(item: ProductCart) {
+    // If not auth, user is prompted to log in
     if (!this.authService.isAuthenticated()) {
       this.productDetail.set(null);
       this.showLogin.set(true);
       return;
     }
+    // If logged in, we use:
+    // The user's ID to put the product in the cart
+    // The item (ProductID, Quantity)
+    // The product's stock 
     try {
       await this.cartService.addProductToCart(
         this.authService.userId(),

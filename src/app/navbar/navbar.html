@@ -1,35 +1,48 @@
-<nav class="navbar bg-gradient px-4">
-  <a class="navbar-brand text-primary fw-bold" routerLink="/"
-    >FreshMarket <i class="fa-solid fa-leaf"></i
-  ></a>
-  <div class="navbar-nav flex-row gap-4">
-    @if (authService.role() === 'admin') {
-      <a class="nav-link" routerLink="/tableauDeBord">Tableau de bord</a>
-      <a class="btn btn-primary text-white fw-bold" routerLink="/product/add">
-        <i class="fa-solid fa-plus"></i> Ajouter un produit
-      </a>
-    } @else {
-      <a
-        class="btn btn-warning text-white fw-semibold rounded-pill px-4 position-relative"
-        (click)="redirectCart()"
-        style="cursor: pointer"
-      >
-        <i class="fa-solid fa-cart-shopping me-2"></i>Panier
-        <span
-          class="position-absolute top-0 start-100 translate-middle mt-2 badge rounded-pill bg-danger"
+
+<nav class="navbar navbar-expand-lg market-navbar px-3 px-md-5 py-3">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" routerLink="/">
+      FreshMarket
+      <i class="fa-solid fa-leaf"></i>
+    </a>
+
+    <div class="navbar-nav flex-row align-items-center gap-3 gap-md-4 ms-auto">
+      @if (authService.role() === 'admin') {
+        <a class="nav-link" routerLink="/tableauDeBord">
+          Tableau de bord
+        </a>
+        <a class="btn btn-market-primary" routerLink="/product/add">
+          <i class="fa-solid fa-plus me-2"></i>
+          Ajouter un produit
+        </a>
+      } @else {
+        <button
+          class="btn btn-market-primary position-relative"
+          (click)="redirectCart()"
         >
-          {{ cartService.cart().length }}
-          <span class="visually-hidden">articles dans le panier</span>
-        </span>
-      </a>
-    }
-    @if (authService.isAuthenticated()) {
-      <button class="nav-link" (click)="logout()">Logout</button>
-    } @else {
-      <a class="nav-link" routerLink="/login">Login</a>
-    }
+          <i class="fa-solid fa-cart-shopping me-2"></i>
+          Panier
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            {{ cartService.cart().length }}
+            <span class="visually-hidden">articles dans le panier</span>
+          </span>
+        </button>
+      }
+
+      @if (authService.isAuthenticated()) {
+        <button class="btn btn-logout" (click)="logout()">
+          <i class="fa-solid fa-arrow-right-from-bracket me-1"></i>
+          Déconnexion
+        </button>
+      } @else {
+        <a class="btn btn-logout" routerLink="/login">
+          Connexion
+        </a>
+      }
+    </div>
   </div>
 </nav>
+
 @if (showLogin()) {
   <app-login-required (close)="closeLogin()" />
 }

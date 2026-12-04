@@ -35,7 +35,7 @@ body {
 }
 @import 'bootstrap/scss/functions';
 
-$primary: #6c9991;
+$primary: #7a9f85;
 $warning: #bbae6b;
 .btn-warning {
   color: #effdf0 !important;
@@ -45,8 +45,8 @@ $warning: #bbae6b;
   color: #effdf0 !important;
   font-weight: 600 !important;
   box-shadow:
-    rgba(125, 125, 216, 0.25) 0px 13px 27px -5px,
-    rgba(225, 153, 153, 0.3) 0px 8px 16px -8px;
+    rgba(21, 33, 11, 0.1) 0px 13px 10px -5px,
+    rgba(24, 189, 27, 0.1) 0px 8px 5px -8px;
 }
 
 .card {

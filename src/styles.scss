@@ -1,9 +1,11 @@
-body {
-  background: #f5feff;
-  background: linear-gradient(180deg, rgba(245, 254, 255, 1) 0%, rgba(255, 255, 255, 1) 11%);
-  font-family: 'Noto Sans', sans-serif;
-  height: 100vh;
+:root {
+  --mat-select-panel-background-color: var(--bs-body-bg);
+  --mat-option-selected-state-layer-color: var(--bs-primary-bg-subtle);
+  --mat-option-hover-state-layer-color: var(--bs-primary-bg-subtle);
+  --mat-option-focus-state-layer-color: var(--bs-primary-bg-subtle);
+  --mat-option-selected-state-label-text-color: var(--bs-primary);
 }
+
 .btn-circle.btn-xl {
   width: 70px;
   height: 70px;

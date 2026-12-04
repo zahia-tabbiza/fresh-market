@@ -1,1 +1,20 @@
+.header-banner {
+  background-color: var(--bs-primary-bg-subtle);
+  background-image: radial-gradient(rgba(var(--bs-primary-rgb), 0.15) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
 
+.filter-panel {
+  position: sticky;
+  top: 1rem;
+}
+mat-paginator {
+  --mat-form-field-container-text-color: var(--bs-primary-text-emphasis);
+  --mat-form-field-outlined-outline-color: var(--bs-primary-border-subtle);
+  --mat-form-field-outlined-hover-outline-color: var(--bs-primary);
+  --mat-form-field-outlined-focus-outline-color: var(--bs-primary);
+  --mat-select-enabled-trigger-text-color: var(--bs-primary-text-emphasis);
+  --mat-select-enabled-arrow-color: var(--bs-primary);
+  --mat-select-focused-arrow-color: var(--bs-primary);
+  --mat-icon-button-state-layer-color: var(--bs-primary);
+}

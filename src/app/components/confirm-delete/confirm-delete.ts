@@ -7,13 +7,17 @@ import { Component, output } from '@angular/core';
   styleUrl: './confirm-delete.css',
 })
 export class ConfirmDelete {
+  // OUTPUT--------------
   close = output<void>();
   delete = output<void>();
 
+  // Closes the Modal on click
   closeModify() {
     this.close.emit();
   }
 
+  
+  // Confirms the deletion of the item
   confirm() {
     this.delete.emit();
   }

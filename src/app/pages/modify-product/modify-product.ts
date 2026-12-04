@@ -18,6 +18,7 @@ export class ModifyProduct {
   id = this.route.snapshot.paramMap.get('id')!;
   product = signal<Product | null>(null);
   modify = input();
+  unsavedChanges = false;
   ngOnInit() {
     this.getProduct();
   }
@@ -26,7 +27,12 @@ export class ModifyProduct {
   }
   modifyProduct(product: Omit<Product, 'id'>) {
     this.productService.updateProduct(this.id, product).subscribe(() => {
+      this.unsavedChanges = false;
       this.router.navigate(['/']);
     });
+  }
+
+  hasUnsavedChanges(): boolean {
+    return this.unsavedChanges;
   }
 }

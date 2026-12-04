@@ -1,40 +1,44 @@
 <div class="filter-bar card p-3">
   <p class="fw-bold">Rechercher les produits :</p>
+
   <div class="search-container mb-2">
     <input
       #search
-      (keyup)="onInput(search.value)"
+      (keyup)="onInput(search.value.trim())"
       type="search"
       class="form-control search-input"
-      placeholder="Search..."
+      placeholder="Rechercher..."
     />
     <i class="fas fa-search search-icon"></i>
   </div>
 
-  <div class="mb-2">
+  <div class="mb-3">
     <label>Ordre des résultats :</label>
     <select
       #orderSelect
       (change)="onOrderChange(orderSelect.value)"
-      class="col-12 form-select"
+      class="form-select price-select mt-1"
       name="order"
     >
-      <option value="">Ordres des prix</option>
-      <option value="asc">Prix croissants</option>
-      <option value="des">Prix décroissants</option>
+      <option value="">Ordre des prix</option>
+      <option value="asc">Prix croissants ↑</option>
+      <option value="des">Prix décroissants ↓</option>
     </select>
   </div>
 
   <div>
-    <label>Catégories:</label>
-    <div>
+    <label>Catégories :</label>
+    <div class="d-flex flex-column gap-2 mt-2">
       @for (category of categories(); track category.id) {
         <button
           (click)="clickButton(category.id)"
-          class="btn btn-light col-12"
+          class="btn category-button"
           [class.active]="activeCategories().includes(category.id)"
         >
           {{ category.name }}
+          @if (activeCategories().includes(category.id)) {
+            <i class="fa-solid fa-check ms-2"></i>
+          }
         </button>
       }
     </div>

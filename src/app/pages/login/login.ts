@@ -34,6 +34,9 @@ export class Login {
   }
 
   async onRegister() {
+    if (this.password.length < 8) {
+      this.errorMsg.set('Le mot de passe doit contenir au moins 8 caractères.');
+    }
     try {
       await this.authService.addUser({
         firstName: this.firstName,

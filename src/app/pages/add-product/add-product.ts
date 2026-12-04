@@ -13,10 +13,14 @@ import { ProductForm } from '../../components/product-form/product-form';
 export class AddProduct {
   private productService = inject(ProductService);
   private router = inject(Router);
-
+  unsavedChanges = false;
   addProduct(product: Omit<Product, 'id'>) {
     this.productService.addProduct(product).subscribe(() => {
+      this.unsavedChanges = false;
       this.router.navigate(['/']);
     });
+  }
+  hasUnsavedChanges(): boolean {
+    return this.unsavedChanges;
   }
 }

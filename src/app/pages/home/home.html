@@ -1,33 +1,60 @@
-<div class="container mt-5">
-  <h2 class="mb-4">Liste des produits</h2>
-  <div class="row">
-    <div class="col-md-3">
-      <app-filter-bar
-        (searchKey)="searchKeyword($event)"
-        (order)="orderAscDesc($event)"
-        (filterCategory)="selectedCategories($event)"
-      >
-      </app-filter-bar>
+<section class="header-banner border-bottom border-4 border-primary py-5">
+  <div class="container py-lg-4">
+    <span class="badge rounded-pill text-bg-primary text-white mb-3">FreshMarket</span>
+    <h1 class="display-4 fw-bold mb-3">
+      La nature chez vous,<br />
+      <span class="text-primary">pas l'inverse.</span>
+    </h1>
+    <p class="lead text-secondary col-lg-6 mb-4">
+      Fruits, légumes et épices de saison, sélectionnés chaque jour et livrés à votre porte.
+    </p>
+    <a href="#products" class="btn btn-primary btn-lg px-4">Voir les produits</a>
+  </div>
+</section>
+<div class="container py-5" id="products">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Liste des produits</h2>
+    <span class="badge rounded-pill text-bg-primary text-white"
+      >{{ filteredProducts().length }} résultats</span
+    >
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-3">
+      <div>
+        <app-filter-bar
+          (searchKey)="searchKeyword($event)"
+          (order)="orderAscDesc($event)"
+          (filterCategory)="selectedCategories($event)"
+        ></app-filter-bar>
+      </div>
     </div>
 
-    <div class="row d-flex col-md-9">
-      @for (product of pagedProducts(); track product.id) {
-        <div class="mb-5" style="max-width: 33%; min-width: 30%">
-          <app-product-card [product]="product"></app-product-card>
-        </div>
-      } @empty {
-        <p>Aucun produit disponible.</p>
-      }
+    <div class="col-lg-9">
+      <div class="row g-4">
+        @for (product of pagedProducts(); track product.id) {
+          <div class="col-xl-4 col-sm-6 col-12">
+            <app-product-card [product]="product"></app-product-card>
+          </div>
+        } @empty {
+          <div class="col-12">
+            <p class="text-muted py-4">Aucun produit disponible.</p>
+          </div>
+        }
 
-      <div class="col-12">
-        <mat-paginator
-          [length]="filteredProducts().length"
-          [pageSize]="pageSize()"
-          [pageIndex]="pageIndex()"
-          [pageSizeOptions]="[12, 24, 100]"
-          (page)="onPageChange($event)"
-        >
-        </mat-paginator>
+        <div class="col-12 mt-4">
+          <div
+            class="card border border-primary-subtle shadow-sm rounded-4 overflow-hidden bg-primary-subtle"
+          >
+            <mat-paginator
+              [length]="filteredProducts().length"
+              [pageSize]="pageSize()"
+              [pageIndex]="pageIndex()"
+              [pageSizeOptions]="[12, 24, 100]"
+              (page)="onPageChange($event)"
+            ></mat-paginator>
+          </div>
+        </div>
       </div>
     </div>
   </div>

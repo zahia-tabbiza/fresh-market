@@ -3,14 +3,18 @@ import { FormsModule } from '@angular/forms';
 import { Product } from '../../models/product';
 import { ProductCart } from '../../models/user';
 import { ProductService } from '../../services/products';
+import { AuthService } from '../../services/auth';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-detail-card',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './detail-card.html',
   styleUrl: './detail-card.css',
 })
 export class DetailCard {
+  authService = inject(AuthService);
+
   private productService = inject(ProductService);
   categoryName = signal('');
 

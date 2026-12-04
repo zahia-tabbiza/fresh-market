@@ -14,11 +14,6 @@
       "id": "3",
       "name": "Épices",
       "description": "Épices et aromates du monde."
-    },
-    {
-      "id": "KjY0mJhaScg",
-      "name": "Noix;",
-      "description": "Des noix délicieuses"
     }
   ],
   "products": [
@@ -26,7 +21,7 @@
       "name": "Pommes Gala",
       "description": "Pommes croquantes et sucrées, cultivées en France. Vendues au kilo.",
       "price": 2.9,
-      "unit": "kg",
+      "unit": "Kilogramme",
       "category": "1",
       "stock": 120,
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pommes_Gala.JPG?width=600",
@@ -271,6 +266,16 @@
       "unit": "sachet 80 g",
       "category": "3",
       "stock": 38
+    },
+    {
+      "name": "Bananes",
+      "description": "Des bananes locales riches en potassium.",
+      "price": 3.99,
+      "unit": "Par kilo",
+      "category": "1",
+      "stock": 200,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVpsEdsU3BD2g7UBj7PEOqR-q4NVYKzt_sw9nC5E5ukw&s=10",
+      "id": "UhUZwLSrL_A"
     }
   ],
   "users": [
@@ -310,7 +315,7 @@
       "cart": [
         {
           "productId": "1",
-          "quantity": 120
+          "quantity": 1
         },
         {
           "productId": "2",
@@ -323,9 +328,27 @@
         {
           "productId": "7",
           "quantity": 1
+        },
+        {
+          "productId": "3",
+          "quantity": 4
         }
       ],
       "id": "qi70sUgP8Zg"
+    },
+    {
+      "firstName": "Marie ",
+      "lastName": "Dupont",
+      "email": "marie@gmail.com",
+      "password": "marie123",
+      "role": "client",
+      "cart": [
+        {
+          "productId": "2",
+          "quantity": 5
+        }
+      ],
+      "id": "NLfgN2NQikw"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

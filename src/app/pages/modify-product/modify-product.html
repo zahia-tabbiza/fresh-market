@@ -1,6 +1,10 @@
 @if (product(); as p) {
   <div class="container mt-5">
     <h3>Modifier {{ p.name }}</h3>
-    <app-product-form [product]="p" (submitted)="modifyProduct($event)" />
+    <app-product-form
+      (hasChanges)="unsavedChanges = $event"
+      [product]="p"
+      (submitted)="modifyProduct($event)"
+    />
   </div>
 }

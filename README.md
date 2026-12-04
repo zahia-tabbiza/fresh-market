@@ -1,59 +1,78 @@
 # freshMarket
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.31.
+An online shop for fruit, vegetables and spices, built with Angular. Visitors can browse the catalogue, customers have their own account and cart, and admins manage the products and categories.
 
-## Development server
+Generated with [Angular CLI](https://github.com/angular/angular-cli) version 21.2.31.
 
-To start a local development server, run:
+## Features
+
+- Product list with search, category filters, sorting by price and pagination
+- Product details in a modal, with a quantity selector limited by the stock
+- Sign up and login (customer or admin role)
+- Cart: add, change the quantity and remove items, with a running total
+- Admin only: add, edit and delete products, and manage categories from the dashboard
+- A category can't be deleted while products still use it, and category names can be changed without touching the products
+
+## Tech stack
+
+- Angular 21
+- Bootstrap 5 and Angular Material (paginator)
+- json-server as a fake REST API
+- Vitest for unit tests
+
+## Getting started
+
+Install the dependencies:
+
+```bash
+npm install
+```
+
+The data is stored in `db.json` and served by json-server. Start it in one terminal:
+
+```bash
+npx json-server db.json
+```
+
+The API runs on `http://localhost:3000`. Then start the app in another terminal:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200/`. The app reloads automatically when you change a file.
 
-## Code scaffolding
+## Test accounts
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Role   | Email                 | Password |
+| ------ | --------------------- | -------- |
+| Admin  | admin@freshmarket.com | admin123 |
+| Client | mateo@gmail.com       | mateo123 |
 
-```bash
-ng generate component component-name
-```
+## Data
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+`db.json` has three collections:
 
-```bash
-ng generate --help
-```
+- `products`: name, description, price, unit, `category` (the id of a category), stock and image
+- `categories`: name and description
+- `users`: name, email, password, role and `cart` (a list of `productId` and `quantity`)
+
+Passwords are stored in plain text because this is a school project with a fake API. Don't do this in a real application.
 
 ## Building
-
-To build the project run:
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The build output goes to the `dist/` directory.
 
 ## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+## Additional resources
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+[Angular CLI Overview and Command Reference](https://angular.dev/tools/cli)
