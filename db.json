@@ -266,6 +266,16 @@
       "unit": "sachet 80 g",
       "category": "3",
       "stock": 38
+    },
+    {
+      "name": "Bananes de saison",
+      "description": "Bananes bio de France.",
+      "price": 1.6,
+      "unit": "Kilogramme",
+      "category": "1",
+      "stock": 100,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVpsEdsU3BD2g7UBj7PEOqR-q4NVYKzt_sw9nC5E5ukw&s=10",
+      "id": "QEFJheV-EY4"
     }
   ],
   "users": [
@@ -304,24 +314,12 @@
       "role": "client",
       "cart": [
         {
-          "productId": "1",
-          "quantity": 1
-        },
-        {
           "productId": "2",
-          "quantity": 4
-        },
-        {
-          "productId": "5",
-          "quantity": 3
-        },
-        {
-          "productId": "7",
           "quantity": 1
         },
         {
           "productId": "3",
-          "quantity": 4
+          "quantity": 1
         }
       ],
       "id": "qi70sUgP8Zg"

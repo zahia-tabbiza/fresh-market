@@ -73,6 +73,7 @@ export class TableauBord {
 
       this.successMsg.set('Catégorie supprimée avec succès!');
     } catch (err: any) {
+      this.successMsg.set('');
       this.errorMsg.set(err.message);
     }
     this.closeConfirm();

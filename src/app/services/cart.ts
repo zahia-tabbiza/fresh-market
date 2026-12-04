@@ -12,8 +12,6 @@ export class CartService {
   private apiUrl = 'http://localhost:3000/users';
   cart = signal<ProductCart[]>([]);
 
-
-    
   // Add new item in cart
   async addProductToCart(userId: string, product: ProductCart, stock: number) {
     if (!userId || !product) {
