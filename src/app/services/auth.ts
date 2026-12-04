@@ -26,6 +26,7 @@ export class AuthService {
     this.userId.set(userAdded.id);
     this.isAuthenticated.set(true);
     this.role.set('client');
+    localStorage.setItem('userId', userAdded.id);
     return userAdded;
   }
 
@@ -37,14 +38,33 @@ export class AuthService {
       this.userId.set(user.id);
       this.cartService.cart.set(user.cart);
       this.role.set(user.role);
+      localStorage.setItem('userId', user.id);
       return true;
     }
     return false;
   }
 
+  async restoreSession() {
+    const id = localStorage.getItem('userId');
+    if (!id) {
+      return;
+    }
+    try {
+      const user = await firstValueFrom(this.http.get<User>(`${this.apiUrl}/${id}`));
+      this.isAuthenticated.set(true);
+      this.userId.set(user.id);
+      this.cartService.cart.set(user.cart);
+      this.role.set(user.role);
+    } catch {
+      localStorage.removeItem('userId');
+    }
+  }
+
   logout(): void {
     this.isAuthenticated.set(false);
     this.role.set('');
+    this.userId.set('');
     this.cartService.cart.set([]);
+    localStorage.removeItem('userId');
   }
 }

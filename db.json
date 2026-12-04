@@ -266,16 +266,6 @@
       "unit": "sachet 80 g",
       "category": "3",
       "stock": 38
-    },
-    {
-      "name": "Bananes",
-      "description": "Des bananes locales riches en potassium.",
-      "price": 3.99,
-      "unit": "Par kilo",
-      "category": "1",
-      "stock": 200,
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVpsEdsU3BD2g7UBj7PEOqR-q4NVYKzt_sw9nC5E5ukw&s=10",
-      "id": "UhUZwLSrL_A"
     }
   ],
   "users": [
@@ -349,6 +339,15 @@
         }
       ],
       "id": "NLfgN2NQikw"
+    },
+    {
+      "firstName": "Zahia",
+      "lastName": "TABBIZA",
+      "email": "zahia@gmail.com",
+      "password": "zahia123",
+      "role": "client",
+      "cart": [],
+      "id": "ZOogQlB2wzQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
