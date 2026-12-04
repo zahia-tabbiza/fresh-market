@@ -1,4 +1,4 @@
-# freshMarket
+# FreshMarket
 
 An online shop for fruit, vegetables and spices, built with Angular. Visitors can browse the catalogue, customers have their own account and cart, and admins manage the products and categories.
 
